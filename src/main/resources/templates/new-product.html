@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="layout1">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Product</title>
+</head>
+<body>
+<div class="p-3" layout:fragment="content1">
+    <div class="col-md-6 offset-md-3">
+        <div class="card">
+            <div class="card-header">Add Product</div>
+            <div class="card-body">
+                <form method="post" th:action="@{/admin/save}" th:object="${product}">
+                    <div class="mb-3">
+                        <label class="form-label">Name</label>
+                        <input class="form-control" type="text" th:field="*{name}" required>
+                        <span class="text-danger" th:errors="*{name}"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Price</label>
+                        <input class="form-control" type="number" step="0.01" th:field="*{price}" required>
+                        <span class="text-danger" th:errors="*{price}"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Quantity</label>
+                        <input class="form-control" type="number" th:field="*{quantity}" required>
+                        <span class="text-danger" th:errors="*{quantity}"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Category</label>
+                        <div class="input-group">
+                            <select class="form-control" th:field="*{category.id}" required>
+                                <option value="" disabled selected>Choose category</option>
+                                <option th:each="cat : ${categories}" th:value="${cat.id}" th:text="${cat.name}"></option>
+                            </select>
+                            <!-- Le lien "+" ouvre dans le même onglet (par défaut) -->
+                            <a class="btn btn-outline-primary"
+                               th:href="@{/admin/categories/add}"
+                               title="Ajouter une nouvelle catégorie"
+                               style="margin-left:5px;">
+                                +
+                            </a>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Save</button>
+                    <a th:href="@{/user/products}" class="btn btn-secondary">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="layout1">
+<head>
+  <meta charset="UTF-8">
+  <title>Categories</title>
+</head>
+<body>
+<div class="p-3" layout:fragment="content1">
+  <div class="card mb-4">
+    <div class="card-header">Search Categories</div>
+    <div class="card-body">
+      <form method="get" th:action="@{/admin/categories}">
+        <div class="input-group mb-3">
+          <input type="text" class="form-control" placeholder="Search by name"
+                 name="keyword" th:value="${keyword}">
+          <button class="btn btn-primary" type="submit">Search</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div class="p-3">
+    <a class="btn btn-primary" th:href="@{/admin/categories/add}">New Category</a>
+  </div>
+
+  <!-- Messages de succès ou d'erreur -->
+  <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
+  <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
+
+  <table class="table">
+    <thead>
+    <th>ID</th><th>Name</th><th>Actions</th>
+    </thead>
+    <tbody>
+    <tr th:each="cat : ${categoryList}">
+      <td th:text="${cat.id}"></td>
+      <td th:text="${cat.name}"></td>
+      <td>
+        <div class="d-flex gap-2">
+          <a th:href="@{/admin/categories/edit/{id}(id=${cat.id})}" class="btn btn-warning">Edit</a>
+          <form method="post" th:action="@{/admin/categories/delete(id=${cat.id})}"
+                onclick="return confirm('Êtes-vous sûr de vouloir supprimer ?');">
+            <button type="submit" class="btn btn-danger">Delete</button>
+          </form>
+        </div>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+</div>
+</body>
+</html>
